@@ -4,123 +4,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nafiz Ahmed | ML Engineer & Researcher</title>
+  <title>Nafiz Ahmed | PhD Researcher in Interpretability</title>
   <meta name="description"
-    content="Nafiz Ahmed — ML Engineer & Researcher specializing in production ML systems, computer vision, agentic AI, and medical image analysis. 3+ years experience, 5 publications.">
+    content="Nafiz Ahmed — PhD student and Graduate Research Assistant at the INQUIRE Lab, University of Oklahoma, working on interpretability. Previously an ML engineer building production computer vision and agentic AI systems.">
+  <meta name="theme-color" content="#0a1838">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <!-- Lofi Background Music -->
-  <audio id="lofi-audio" loop preload="auto">
+  <!-- The living sky: painted every frame by starry.js -->
+  <canvas id="starry-sky" aria-hidden="true"></canvas>
+
+  <audio id="lofi-audio" loop preload="none">
     <source src="https://archive.org/download/kalaido-hanging-lanterns_202101/Kalaido%20-%20Hanging%20Lanterns.mp3"
       type="audio/mpeg">
   </audio>
 
-  <!-- ═══════════════ 1. ABOUT / HERO SECTION ═══════════════ -->
-  <section id="about-hero-section">
-    <div class="hero-bg-effects">
-      <div class="hero-grid-lines"></div>
-      <div class="hero-glow hero-glow-1"></div>
-      <div class="hero-glow hero-glow-2"></div>
-      <div class="hero-particles" id="hero-particles"></div>
-    </div>
-
-    <nav class="hero-nav">
-      <div class="nav-logo">
-        <span class="nav-logo-bracket">[</span>
-        <span class="nav-logo-text">NA</span>
-        <span class="nav-logo-bracket">]</span>
-      </div>
-      <div class="nav-links">
-        <a href="#about-hero-section" class="nav-link active">About</a>
-        <a href="#game-section" class="nav-link">Game</a>
-        <a href="#demo-section" class="nav-link">Models</a>
-        <a href="#experience-section" class="nav-link">Experience</a>
-        <a href="#projects-section" class="nav-link">Projects</a>
-        <a href="#contact-section" class="nav-link">Contact</a>
-      </div>
-      <button id="music-toggle" class="music-btn" aria-label="Toggle music">
-        <span class="music-icon">&#9835;</span>
-        <span class="music-label">LOFI</span>
-      </button>
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <header class="site-nav" id="site-nav">
+    <a href="#hero" class="brand" aria-label="Back to top">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">Nafiz Ahmed</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#hero" class="nav-link active">About</a>
+      <a href="#voyage-section" class="nav-link">Voyage</a>
+      <a href="#studio-section" class="nav-link">Studio</a>
+      <a href="#journey-section" class="nav-link">Journey</a>
+      <a href="#gallery-section" class="nav-link">Gallery</a>
+      <a href="#letters-section" class="nav-link">Letters</a>
+      <a href="#contact-section" class="nav-link">Contact</a>
     </nav>
+    <div class="nav-actions">
+      <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+        <span class="music-bars"><i></i><i></i><i></i></span>
+        <span class="music-label">Music</span>
+      </button>
+      <button id="nav-burger" class="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-    <div class="hero-content">
-      <div class="hero-left">
-        <div class="hero-badge-row">
-          <span class="hero-badge">ML ENGINEER</span>
-          <span class="hero-badge hero-badge-alt">RESEARCHER</span>
-        </div>
-        <h1 class="hero-name">
-          <span class="hero-name-line">Nafiz</span>
-          <span class="hero-name-line hero-name-accent">Ahmed</span>
-        </h1>
-        <p class="hero-tagline">Building production ML systems — from dual-YOLO pipelines at <strong>120 FPS</strong> to
-          multi-agentic RAG architectures processing <strong>50K+ documents</strong>.</p>
-        <p class="hero-sub-tagline">Currently engineering Agentic AI at <strong>Periscopelabs</strong> & researching
-          medical imaging at <strong>ELITE Lab (NYC)</strong>.</p>
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-card reveal">
+        <p class="hero-eyebrow">PhD Researcher &middot; Interpretability</p>
+        <h1 class="hero-name">Nafiz <em>Ahmed</em></h1>
+        <p class="hero-tagline">I study what happens inside neural networks: my main line of work is
+          <strong>interpretability</strong>.</p>
+        <p class="hero-sub">PhD student and Graduate Research Assistant at the <strong>INQUIRE Lab</strong>,
+          <strong>University of Oklahoma</strong>. Before that I built production ML systems, from dual-YOLO pipelines
+          at 120 FPS to multi-agent RAG over 50K+ documents.</p>
 
         <div class="hero-stats">
           <div class="hero-stat">
-            <span class="hero-stat-num" data-count="3">0</span><span class="hero-stat-plus">+</span>
-            <span class="hero-stat-label">Years Exp</span>
+            <span class="hero-stat-num"><span data-count="3">0</span>+</span>
+            <span class="hero-stat-label">Years exp</span>
           </div>
-          <div class="hero-stat-divider"></div>
           <div class="hero-stat">
-            <span class="hero-stat-num" data-count="5">0</span>
+            <span class="hero-stat-num"><span data-count="5">0</span></span>
             <span class="hero-stat-label">Publications</span>
           </div>
-          <div class="hero-stat-divider"></div>
           <div class="hero-stat">
-            <span class="hero-stat-num" data-count="3.93" data-decimal="true">0</span>
+            <span class="hero-stat-num"><span data-count="3.93" data-decimal="true">0</span></span>
             <span class="hero-stat-label">CGPA / 4.0</span>
           </div>
-          <div class="hero-stat-divider"></div>
           <div class="hero-stat">
-            <span class="hero-stat-num" data-count="6">0</span><span class="hero-stat-plus">+</span>
-            <span class="hero-stat-label">ML Projects</span>
+            <span class="hero-stat-num"><span data-count="6">0</span>+</span>
+            <span class="hero-stat-label">ML projects</span>
           </div>
         </div>
 
         <div class="hero-actions">
-          <a href="#game-section" class="hero-btn hero-btn-primary">
-            <span class="hero-btn-icon">&#9654;</span> Explore My World
-          </a>
-          <a href="#contact-section" class="hero-btn hero-btn-secondary">
-            <span class="hero-btn-icon">@</span> Get In Touch
-          </a>
-          <a href="CV_Of_Nafiz_Ahmed.pdf" target="_blank" class="hero-btn hero-btn-outline">
-            <span class="hero-btn-icon">&#8615;</span> Download CV
-          </a>
+          <a href="#voyage-section" class="btn btn-gold">Set sail &rarr;</a>
+          <a href="#contact-section" class="btn btn-ghost">Get in touch</a>
+          <a href="CV_Of_Nafiz_Ahmed.pdf" target="_blank" class="btn btn-ghost">Download CV</a>
         </div>
 
-        <div class="hero-social-row">
-          <a href="https://github.com/Nafishsy" target="_blank" class="hero-social" aria-label="GitHub">
+        <div class="hero-social">
+          <a href="https://github.com/Nafishsy" target="_blank" aria-label="GitHub">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
             </svg>
           </a>
-          <a href="https://www.linkedin.com/in/Nafishy" target="_blank" class="hero-social" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/Nafishy" target="_blank" aria-label="LinkedIn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           </a>
-          <a href="https://scholar.google.com/citations?user=oHLUQsUAAAAJ" target="_blank" class="hero-social"
-            aria-label="Google Scholar">
+          <a href="https://scholar.google.com/citations?user=oHLUQsUAAAAJ" target="_blank" aria-label="Google Scholar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
             </svg>
           </a>
-          <a href="mailto:nafizahmed273273@gmail.com" class="hero-social" aria-label="Email">
+          <a href="mailto:nafizahmed273273@gmail.com" aria-label="Email">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
@@ -128,590 +115,383 @@
           </a>
         </div>
       </div>
-
-      <div class="hero-right">
-        <div class="hero-terminal">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <span class="terminal-title">nafiz@portfolio ~ </span>
-          </div>
-          <div class="terminal-body" id="terminal-body">
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-cmd">cat about.md</span>
-            </div>
-            <div class="terminal-output">
-              <span class="t-comment"># Nafiz Ahmed</span>
-              <span class="t-key">role:</span> <span class="t-val">ML Engineer & Researcher</span>
-              <span class="t-key">location:</span> <span class="t-val">Dhaka, Bangladesh 🇧🇩</span>
-              <span class="t-key">current:</span> <span class="t-val">Periscopelabs · ELITE Lab (NYC)</span>
-              <span class="t-key">focus:</span> <span class="t-val">Computer Vision · Agentic AI · Medical
-                Imaging</span>
-            </div>
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-cmd">ls skills/</span>
-            </div>
-            <div class="terminal-output">
-              <span class="t-file">PyTorch/</span> <span class="t-file">TensorFlow/</span> <span
-                class="t-file">YOLO/</span> <span class="t-file">LangChain/</span>
-              <span class="t-file">CrewAI/</span> <span class="t-file">RAG/</span> <span class="t-file">FastAPI/</span>
-              <span class="t-file">Docker/</span>
-            </div>
-            <div class="terminal-line">
-              <span class="terminal-prompt">$</span>
-              <span class="terminal-cmd">echo $HIGHLIGHTS</span>
-            </div>
-            <div class="terminal-output">
-              <span class="t-highlight">▸ Dual-YOLO pipeline: 87% accuracy @ 120 FPS</span>
-              <span class="t-highlight">▸ 92.72% Dice on retinal vessel segmentation</span>
-              <span class="t-highlight">▸ 94.35% mAP@50 brain tumor detection</span>
-              <span class="t-highlight">▸ 50K+ Bengali legal docs processed via RAG</span>
-            </div>
-            <div class="terminal-input-line">
-              <span class="terminal-prompt">$</span>
-              <input type="text" id="hero-terminal-input" class="terminal-input" spellcheck="false" autocomplete="off" placeholder="type a command...">
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <div class="hero-scroll-indicator" id="hero-scroll-indicator">
-      <span class="scroll-text">Scroll to explore</span>
-      <div class="scroll-mouse">
-        <div class="scroll-wheel"></div>
-      </div>
-    </div>
+    <a href="#voyage-section" class="hero-scroll" id="hero-scroll">
+      <span>scroll into the night</span>
+      <i></i>
+    </a>
   </section>
 
-  <!-- ═══════════════ 2. GAME SECTION ═══════════════ -->
-  <section id="game-section">
-
-    <!-- Lofi Room Scene -->
-    <div class="lofi-scene">
-      <!-- Window with stars -->
-      <div class="lofi-window">
-        <div class="window-frame"></div>
-        <div class="lofi-moon"></div>
-        <div class="lofi-star" style="top:18%;left:25%"></div>
-        <div class="lofi-star s2" style="top:30%;left:65%"></div>
-        <div class="lofi-star" style="top:12%;left:80%"></div>
-        <div class="lofi-star s3" style="top:38%;left:40%"></div>
-        <div class="lofi-star s2" style="top:8%;left:50%"></div>
-      </div>
-
-      <!-- Boy character with headphones -->
-      <div class="lofi-boy">
-        <div class="boy-hair"></div>
-        <div class="boy-head"></div>
-        <div class="boy-ear-l"></div>
-        <div class="boy-ear-r"></div>
-        <div class="boy-body"></div>
-        <div class="boy-arm"></div>
-      </div>
-
-      <!-- Desk surface -->
-      <div class="lofi-desk"></div>
-      <div class="lofi-desk-front"></div>
-
-      <!-- Coffee mug with steam -->
-      <div class="lofi-coffee">
-        <div class="coffee-steam s1"></div>
-        <div class="coffee-steam s2"></div>
-        <div class="coffee-steam s3"></div>
-      </div>
-
-      <!-- Shelf with books -->
-      <div class="lofi-shelf">
-        <div class="shelf-book" style="background:#cc4444;height:14px"></div>
-        <div class="shelf-book" style="background:#4488cc;height:16px"></div>
-        <div class="shelf-book" style="background:#cc8844;height:12px"></div>
-        <div class="shelf-book" style="background:#44aa66;height:15px"></div>
-      </div>
-
-      <!-- Plant -->
-      <div class="lofi-plant">
-        <div class="plant-pot"></div>
-        <div class="plant-leaf l1"></div>
-        <div class="plant-leaf l2"></div>
-        <div class="plant-leaf l3"></div>
-      </div>
-
-      <!-- Cat -->
-      <div class="lofi-cat">
-        <div class="cat-ear-l"></div>
-        <div class="cat-ear-r"></div>
-        <div class="cat-body"></div>
-        <div class="cat-tail"></div>
-      </div>
-    </div>
-
-    <!-- Music toggle moved to navbar -->
-
-    <div class="game-section-label">
-      <div class="section-tag">// EXPLORE</div>
-      <h2 class="section-title">Portfolio RPG</h2>
-      <p class="section-subtitle">Walk around my pixel world, talk to NPCs, and discover my work the fun way.</p>
-    </div>
-
-    <div id="game-wrapper">
-      <canvas id="game" width="480" height="320"></canvas>
-
-      <!-- Controls hint bar (desktop) -->
-      <div id="controls-hint">
-        <span class="hint-group">
-          <span class="key-arrows">
-            <span class="key-row-center"><kbd>&#9650;</kbd></span>
-            <span class="key-row"><kbd>&#9664;</kbd><kbd>&#9660;</kbd><kbd>&#9654;</kbd></span>
-          </span>
-          <span class="hint-label">Move</span>
-        </span>
-        <span class="hint-group">
-          <kbd class="key-wide">SPACE</kbd>
-          <span class="hint-label">Interact</span>
-        </span>
-        <span class="hint-group">
-          <kbd>I</kbd>
-          <span class="hint-label">Items</span>
-        </span>
-      </div>
-
-      <div id="hud">
-        <div class="hud-left">ITEMS <span id="item-count">0</span>/10</div>
-        <div id="room-name" class="hidden"></div>
-        <div class="hud-right">AREAS <span id="area-count">0</span>/4</div>
-      </div>
-
-      <div id="dialog" class="hidden">
-        <div id="dialog-speaker"></div>
-        <div id="dialog-text"></div>
-        <div id="dialog-confirm" class="hidden">
-          <span class="confirm-label">View project?</span>
-          <span class="confirm-option" id="confirm-yes">YES</span>
-          <span class="confirm-option" id="confirm-no">NO</span>
+  <main>
+    <!-- ═══════════════ VOYAGE (GAME) ═══════════════ -->
+    <section id="voyage-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">a little game</p>
+          <h2 class="section-title">Row the Rhône</h2>
+          <p class="section-lede">Vincent has taken the boat out under the stars. Move your mouse (or tap) to row him
+            across the river, and light each lantern to find a chapter of my story.</p>
         </div>
-        <div id="dialog-prompt">&#9660; SPACE</div>
-      </div>
 
-      <div id="pickup" class="hidden">
-        <span id="pickup-text"></span>
-      </div>
+        <div class="voyage-frame gilded reveal">
+          <div class="voyage" id="voyage">
+            <canvas id="voyage-canvas" tabindex="0"
+              aria-label="Boat game: move the mouse or tap to row the boat to the lanterns"></canvas>
 
-      <div id="inventory" class="hidden">
-        <div class="inv-title">INVENTORY</div>
-        <div id="inv-grid"></div>
-        <div id="inv-desc">Press I to close</div>
-      </div>
+            <div class="voyage-hud">
+              <span class="voyage-count">Lanterns lit <b id="voyage-count">0</b>/<b id="voyage-total">0</b></span>
+              <button class="voyage-reset" id="voyage-reset" type="button">Sail again</button>
+            </div>
 
-      <div id="welcome">
-        <div class="welcome-content">
-          <div class="welcome-badge">PORTFOLIO RPG</div>
-          <h1>NAFIZ AHMED</h1>
-          <p class="welcome-role">ML Engineer &amp; Researcher</p>
-          <p class="welcome-desc">Explore the town, talk to NPCs,<br>collect items &amp; discover buildings!</p>
-          <div class="welcome-start">TAP OR PRESS SPACE</div>
-          <div class="welcome-controls">
-            <span>D-Pad: Move</span>
-            <span>A: Interact</span>
-            <span>I: Inventory</span>
+            <div class="voyage-hint" id="voyage-hint">
+              <span>Move your mouse over the river to row</span>
+            </div>
+
+            <article class="voyage-card" id="voyage-card" aria-live="polite" hidden>
+              <p class="voyage-card-meta" id="voyage-card-meta"></p>
+              <h3 class="voyage-card-title" id="voyage-card-title"></h3>
+              <p class="voyage-card-body" id="voyage-card-body"></p>
+              <a class="voyage-card-link" id="voyage-card-link" href="#" target="_blank" hidden>Take a look &rarr;</a>
+            </article>
           </div>
         </div>
       </div>
+    </section>
 
-      <div id="complete" class="hidden">
-        <div class="complete-content">
-          <h2>QUEST COMPLETE!</h2>
-          <p>You explored Nafiz's entire world!</p>
-          <div class="complete-stats" id="complete-stats"></div>
-          <div class="complete-links">
-            <a href="https://mail.google.com/mail/?view=cm&to=nafizahmed273273@gmail.com" target="_blank">Email</a>
-            <a href="https://github.com/Nafishsy" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/Nafishy" target="_blank">LinkedIn</a>
-            <a href="https://scholar.google.com/citations?user=oHLUQsUAAAAJ" target="_blank">Scholar</a>
-          </div>
-          <div class="welcome-start">SPACE to play again</div>
+    <!-- ═══════════════ STUDIO (LIVE DEMOS) ═══════════════ -->
+    <section id="studio-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">live demos</p>
+          <h2 class="section-title">The Studio</h2>
+          <p class="section-lede">Try my deployed models right here, no setup needed.</p>
         </div>
-      </div>
-    </div>
 
-    <!-- Mobile On-screen Controls (fixed to bottom of viewport) -->
-    <div id="controls">
-      <div class="dpad">
-        <button class="dpad-btn up" data-dir="up">&#9650;</button>
-        <button class="dpad-btn left" data-dir="left">&#9664;</button>
-        <div class="dpad-center"></div>
-        <button class="dpad-btn right" data-dir="right">&#9654;</button>
-        <button class="dpad-btn down" data-dir="down">&#9660;</button>
-      </div>
-      <div class="action-btns">
-        <button class="action-btn" id="btn-back">&#9664;<span>Back</span></button>
-        <button class="action-btn" id="btn-action">A<span>Interact</span></button>
-        <button class="action-btn" id="btn-inv">I<span>Items</span></button>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ═══════════════ 3. TRY MY MODELS SECTION ═══════════════ -->
-  <section id="demo-section" class="portfolio-section">
-    <div class="section-inner">
-      <div class="section-tag">// LIVE DEMOS</div>
-      <h2 class="section-title">Try My Models</h2>
-      <p class="section-subtitle">Interact with my deployed ML models directly. No setup required.</p>
-
-      <div class="demo-tabs">
-        <button class="demo-tab active" data-demo="few-shot">Retinal Segmentation</button>
-        <button class="demo-tab" data-demo="passported">PassPorted</button>
-        <button class="demo-tab" data-demo="scoboba">Bengali Legal RAG</button>
-      </div>
-
-      <div class="demo-container">
-        <div class="demo-loading">
-          <div class="demo-spinner"></div>
-          <span>Loading model... This may take 30-60s on first visit</span>
+        <div class="demo-tabs reveal" role="tablist">
+          <button class="demo-tab active" data-demo="few-shot" role="tab">Retinal Segmentation</button>
+          <button class="demo-tab" data-demo="passported" role="tab">PassPorted</button>
+          <button class="demo-tab" data-demo="scoboba" role="tab">Bengali Legal RAG</button>
         </div>
-        <iframe id="demo-frame" class="demo-iframe" src="https://suzera1n-few-shot.hf.space" frameborder="0"
-          allow="accelerometer; camera; microphone" loading="lazy"></iframe>
-      </div>
-    </div>
-  </section>
 
-  <!-- ═══════════════ REMAINING PORTFOLIO SECTIONS ═══════════════ -->
-  <main id="portfolio">
-
-    <!-- EXPERIENCE -->
-    <section id="experience-section">
-      <div class="section-tag">// EXPERIENCE</div>
-      <h2 class="section-title">Career Tree</h2>
-      <p class="section-subtitle">From software engineering to ML research — each role sharpened a different edge.</p>
-      <div class="career-tree-wrap">
-        <canvas id="career-tree"></canvas>
-        <span class="ct-label ct-label-left">Professional</span>
-        <span class="ct-label ct-label-right">Research</span>
-
-        <!-- P1: ML Engineer Mid -->
-        <div class="ct-node" style="--nx:15%;--ny:20%" data-role="p1">
-          <div class="ct-apple"><div class="ct-apple-shine"></div><div class="ct-apple-leaf"></div></div>
-          <div class="ct-popup ct-popup-right">
-            <div class="popup-role">ML Engineer (Mid-Level)</div>
-            <div class="popup-date">Oct 2025 - Present</div>
-            <div class="popup-company">Periscopelabs <span>| Banani, Bangladesh</span></div>
-            <ul class="popup-desc">
-              <li>Early Warning System for DBH Bank — XGBoost, Prophet & Vue.js</li>
-              <li>RAG pipeline with YOLOv5n + GPT-4 for Bengali legal docs</li>
-              <li>Multi-agentic AI with n8n, LangChain & CrewAI</li>
-            </ul>
+        <div class="gilded reveal">
+          <div class="demo-container">
+            <div class="demo-loading">
+              <div class="demo-spinner"></div>
+              <span>Mixing the paints&hellip; the model can take 30&ndash;60s to wake up on first visit</span>
+            </div>
+            <iframe id="demo-frame" class="demo-iframe" src="https://suzera1n-few-shot.hf.space" frameborder="0"
+              allow="accelerometer; camera; microphone" loading="lazy" title="Live model demo"></iframe>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- R1: Researcher -->
-        <div class="ct-node" style="--nx:82%;--ny:26%" data-role="r1">
-          <div class="ct-apple"><div class="ct-apple-shine"></div><div class="ct-apple-leaf"></div></div>
-          <div class="ct-popup ct-popup-left">
-            <div class="popup-role">Researcher</div>
-            <div class="popup-date">Sep 2025 - Present</div>
-            <div class="popup-company">ELITE Lab <span>| New York, USA (Remote)</span></div>
-            <ul class="popup-desc">
-              <li>Publishing 3 papers on Computer Vision + LLMs</li>
-              <li>92.72% Dice on retinal vessel segmentation</li>
-              <li>Custom YOLOv12 — 94.35% mAP@50</li>
-            </ul>
+    <!-- ═══════════════ JOURNEY (EXPERIENCE) ═══════════════ -->
+    <section id="journey-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">experience</p>
+          <h2 class="section-title">The Journey</h2>
+          <p class="section-lede">From software engineering to ML engineering to a PhD. Industry on the left,
+            research on the right, each star a role.</p>
+        </div>
+
+        <ol class="journey">
+          <li class="journey-item reveal" data-track="research">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card journey-card-now">
+              <span class="journey-tag">Research</span>
+              <span class="journey-date">Aug 2026 &ndash; Present</span>
+              <h3>PhD Student &amp; Graduate Research Assistant</h3>
+              <p class="journey-org">INQUIRE Lab &middot; University of Oklahoma, USA</p>
+              <ul>
+                <li>Main line of work: interpretability</li>
+              </ul>
+            </div>
+          </li>
+          <li class="journey-item reveal" data-track="industry">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card">
+              <span class="journey-tag">Industry</span>
+              <span class="journey-date">Oct 2025 &ndash; May 2026</span>
+              <h3>ML Engineer (Mid-Level)</h3>
+              <p class="journey-org">Periscopelabs &middot; Banani, Bangladesh</p>
+              <ul>
+                <li>Early Warning System for DBH Bank with XGBoost, Prophet &amp; Vue.js</li>
+                <li>RAG pipeline with YOLOv5n + GPT-4 for Bengali legal documents</li>
+                <li>Multi-agent AI with n8n, LangChain &amp; CrewAI</li>
+              </ul>
+            </div>
+          </li>
+          <li class="journey-item reveal" data-track="research">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card">
+              <span class="journey-tag">Research</span>
+              <span class="journey-date">Sep 2025 &ndash; May 2026</span>
+              <h3>Researcher</h3>
+              <p class="journey-org">ELITE Lab &middot; New York, USA (Remote)</p>
+              <ul>
+                <li>Publishing 3 papers on computer vision + LLMs</li>
+                <li>92.72% Dice on retinal vessel segmentation</li>
+                <li>Custom YOLOv12 reaching 94.35% mAP@50</li>
+              </ul>
+            </div>
+          </li>
+          <li class="journey-item reveal" data-track="industry">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card">
+              <span class="journey-tag">Industry</span>
+              <span class="journey-date">Jan 2024 &ndash; Oct 2025</span>
+              <h3>ML Engineer</h3>
+              <p class="journey-org">MetroSofts &middot; Stockholm, Sweden (Remote)</p>
+              <ul>
+                <li>Dual-YOLOv5n pipeline: 87% accuracy at 120 FPS</li>
+                <li>LLaVA-NeXT-based UI annotation system</li>
+                <li>Rasa-powered digital twin conversational agent</li>
+              </ul>
+            </div>
+          </li>
+          <li class="journey-item reveal" data-track="research">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card">
+              <span class="journey-tag">Research</span>
+              <span class="journey-date">Sep 2023 &ndash; Mar 2024</span>
+              <h3>Research Intern</h3>
+              <p class="journey-org">AMIR Lab &middot; Dhaka, Bangladesh</p>
+              <ul>
+                <li>Published an NLP literature review using PRISMA</li>
+                <li>Led a 3-member team on DL for human-agent interaction</li>
+              </ul>
+            </div>
+          </li>
+          <li class="journey-item reveal" data-track="industry">
+            <span class="journey-star" aria-hidden="true"></span>
+            <div class="journey-card">
+              <span class="journey-tag">Industry</span>
+              <span class="journey-date">Jan &ndash; Dec 2023</span>
+              <h3>Jr. Software Engineer</h3>
+              <p class="journey-org">Shapla Infosys &middot; Dhaka, Bangladesh</p>
+              <ul>
+                <li>Full-stack Laravel/React with a 98% Lighthouse score</li>
+                <li>Designed 200+ Figma prototypes for clients</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════════ GALLERY (PROJECTS) ═══════════════ -->
+    <section id="gallery-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">featured work</p>
+          <h2 class="section-title">The Gallery</h2>
+          <p class="section-lede">Systems I've built, from real-time vision pipelines to agentic RAG architectures.
+            Each one hung in the palette of a Van Gogh painting.</p>
+        </div>
+
+        <div class="gallery">
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="cafe"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 1 &middot; after <i>Café Terrace at Night</i></span>
+              <h3>Early Warning System &mdash; DBH Bank</h3>
+              <p>Defaulter prediction with ensemble ML models, time-series forecasting and an interactive Vue.js
+                dashboard for bank analysts.</p>
+              <div class="chips"><span>XGBoost</span><span>Prophet</span><span>Vue.js</span><span>FastAPI</span></div>
+              <p class="plaque-metric">Production system for DBH Bank</p>
+            </div>
+          </article>
+
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="irises"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 2 &middot; after <i>Irises</i></span>
+              <h3>Retinal Vessel Segmentation</h3>
+              <p>Modified Medical Transformer (MedT) with a hybrid U-Net for few-shot retinal vessel segmentation
+                from fundus images.</p>
+              <div class="chips"><span>TensorFlow</span><span>MedT</span><span>U-Net</span></div>
+              <p class="plaque-metric">92.72% Dice score</p>
+              <a href="https://huggingface.co/spaces/Suzera1n/Few_Shot" target="_blank" class="plaque-link">Live demo
+                &rarr;</a>
+            </div>
+          </article>
+
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="almond"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 3 &middot; after <i>Almond Blossoms</i></span>
+              <h3>PassPorted</h3>
+              <p>Passport photo generator using diffusion models and ControlNet to turn casual selfies into
+                studio-quality ID photos.</p>
+              <div class="chips"><span>Diffusion</span><span>ControlNet</span><span>Gradio</span></div>
+              <a href="https://huggingface.co/spaces/Suzera1n/PassPorted" target="_blank" class="plaque-link">Live demo
+                &rarr;</a>
+            </div>
+          </article>
+
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="wheatfield"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 4 &middot; after <i>Wheatfield with Crows</i></span>
+              <h3>Bengali Legal RAG System</h3>
+              <p>Document intelligence over 50K+ Bengali legal documents: YOLOv8 layout detection, a ChromaDB vector
+                store and GPT-4 generation.</p>
+              <div class="chips"><span>YOLOv8</span><span>ChromaDB</span><span>GPT-4</span><span>RAG</span></div>
+              <p class="plaque-metric">50K+ documents processed</p>
+              <a href="https://huggingface.co/spaces/Suzera1n/ScoBoba" target="_blank" class="plaque-link">Live demo
+                &rarr;</a>
+            </div>
+          </article>
+
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="sunflowers"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 5 &middot; after <i>Sunflowers</i></span>
+              <h3>Brain Tumor Detection</h3>
+              <p>Custom YOLOv12 architecture for explainable brain tumor localization, with Grad-CAM visualization for
+                clinical interpretability.</p>
+              <div class="chips"><span>YOLOv12</span><span>Grad-CAM</span><span>PyTorch</span></div>
+              <p class="plaque-metric">94.35% mAP@50</p>
+            </div>
+          </article>
+
+          <article class="painting reveal">
+            <div class="painting-frame"><canvas class="painting-art" data-palette="bedroom"></canvas></div>
+            <div class="plaque">
+              <span class="plaque-no">No. 6 &middot; after <i>The Bedroom</i></span>
+              <h3>Pediatric Nephroblastoma Staging</h3>
+              <p>AI-driven staging of pediatric kidney tumors using DeepLabV3 semantic segmentation on histopathology
+                images.</p>
+              <div class="chips"><span>PyTorch</span><span>DeepLabV3</span><span>Histopathology</span></div>
+              <p class="plaque-metric">90.81 Dice score</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LETTERS (PUBLICATIONS) ═══════════════ -->
+    <section id="letters-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">publications</p>
+          <h2 class="section-title">Letters</h2>
+          <p class="section-lede">Peer-reviewed journals and work on its way to the post.</p>
+        </div>
+
+        <div class="letters">
+          <article class="letter reveal">
+            <span class="seal seal-published">Published</span>
+            <h3>Deep Learning-Based NLP in Human-Agent Interaction: Applications, Challenges, and a PRISMA-Guided
+              Future</h3>
+            <p class="letter-venue">Elsevier Natural Language Processing Journal, 2024</p>
+            <a href="https://doi.org/10.1016/j.nlp.2024.100112" target="_blank" class="letter-doi">DOI
+              10.1016/j.nlp.2024.100112</a>
+          </article>
+          <article class="letter reveal">
+            <span class="seal seal-published">Published</span>
+            <h3>Blockchain-Based Data Security for Enterprise Resource Planning</h3>
+            <p class="letter-venue">International Journal of Information Engineering and Electronic Business (IJIEEB),
+              2023</p>
+            <a href="https://doi.org/10.5815/ijieeb.2023.06.02" target="_blank" class="letter-doi">DOI
+              10.5815/ijieeb.2023.06.02</a>
+          </article>
+          <article class="letter reveal">
+            <span class="seal seal-submitted">Submitted</span>
+            <h3>Hybrid MedT for Retinal Vessel Segmentation</h3>
+            <p class="letter-venue">Under review</p>
+          </article>
+          <article class="letter reveal">
+            <span class="seal seal-submitted">Submitted</span>
+            <h3>Explainable Brain Tumor Localization with YOLOv12</h3>
+            <p class="letter-venue">Under review</p>
+          </article>
+          <article class="letter reveal">
+            <span class="seal seal-ongoing">Ongoing</span>
+            <h3>AI-Driven Staging of Pediatric Nephroblastoma</h3>
+            <p class="letter-venue">In progress</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PALETTE (SKILLS) + EDUCATION ═══════════════ -->
+    <section id="palette-section" class="section">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">tools &amp; schooling</p>
+          <h2 class="section-title">My Palette</h2>
+          <p class="section-lede">The colours I paint with every day.</p>
+        </div>
+
+        <div class="palettes">
+          <div class="palette reveal" style="--paint:#f2c641">
+            <span class="blob" aria-hidden="true"></span>
+            <h3>ML / DL</h3>
+            <div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Scikit-learn</span><span>YOLO</span><span>U-Net</span><span>XGBoost</span></div>
+          </div>
+          <div class="palette reveal" style="--paint:#5b9bd5">
+            <span class="blob" aria-hidden="true"></span>
+            <h3>LLM / Agents</h3>
+            <div class="chips"><span>LangChain</span><span>CrewAI</span><span>RAG</span><span>n8n</span><span>Rasa</span><span>GPT-4</span></div>
+          </div>
+          <div class="palette reveal" style="--paint:#e0773a">
+            <span class="blob" aria-hidden="true"></span>
+            <h3>Languages</h3>
+            <div class="chips"><span>Python</span><span>JavaScript</span><span>SQL</span><span>PHP</span></div>
+          </div>
+          <div class="palette reveal" style="--paint:#6fae7a">
+            <span class="blob" aria-hidden="true"></span>
+            <h3>Infra / Web</h3>
+            <div class="chips"><span>Docker</span><span>AWS</span><span>FastAPI</span><span>React</span><span>Vue.js</span><span>Laravel</span></div>
           </div>
         </div>
 
-        <!-- P2: ML Engineer -->
-        <div class="ct-node" style="--nx:10%;--ny:42%" data-role="p2">
-          <div class="ct-apple"><div class="ct-apple-shine"></div><div class="ct-apple-leaf"></div></div>
-          <div class="ct-popup ct-popup-right">
-            <div class="popup-role">ML Engineer</div>
-            <div class="popup-date">Jan 2024 - Oct 2025</div>
-            <div class="popup-company">MetroSofts <span>| Stockholm, Sweden (Remote)</span></div>
-            <ul class="popup-desc">
-              <li>Dual-YOLOv5n pipeline: 87% accuracy at 120 FPS</li>
-              <li>LLaVaNext-based UI annotation system</li>
-              <li>Rasa-powered digital twin conversational agent</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- R2: Research Intern -->
-        <div class="ct-node" style="--nx:85%;--ny:50%" data-role="r2">
-          <div class="ct-apple"><div class="ct-apple-shine"></div><div class="ct-apple-leaf"></div></div>
-          <div class="ct-popup ct-popup-left">
-            <div class="popup-role">Research Intern</div>
-            <div class="popup-date">Sep 2023 - Mar 2024</div>
-            <div class="popup-company">AMIR Lab <span>| Dhaka, Bangladesh</span></div>
-            <ul class="popup-desc">
-              <li>Published NLP literature review using PRISMA</li>
-              <li>Led 3-member research team on DL for human-agent interaction</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- P3: Jr. Software Engineer -->
-        <div class="ct-node" style="--nx:20%;--ny:62%" data-role="p3">
-          <div class="ct-apple"><div class="ct-apple-shine"></div><div class="ct-apple-leaf"></div></div>
-          <div class="ct-popup ct-popup-right">
-            <div class="popup-role">Jr. Software Engineer</div>
-            <div class="popup-date">Jan - Dec 2023</div>
-            <div class="popup-company">Shapla Infosys <span>| Dhaka, Bangladesh</span></div>
-            <ul class="popup-desc">
-              <li>Full-stack Laravel/React — 98% Lighthouse score</li>
-              <li>Designed 200+ Figma prototypes for clients</li>
+        <div class="education reveal">
+          <div class="education-frame">
+            <p class="section-kicker">education</p>
+            <h3>Ph.D. &middot; Aug 2026 &ndash; 2031 (expected)</h3>
+            <p class="education-school">University of Oklahoma &middot; INQUIRE Lab, working on interpretability</p>
+            <h3 class="education-next">B.Sc. in Computer Science &amp; Engineering</h3>
+            <p class="education-school">American International University-Bangladesh (AIUB)</p>
+            <ul>
+              <li>CGPA 3.93 / 4.00, top 2% of the graduating class</li>
+              <li>Magna Cum Laude honors</li>
+              <li>4&times; Dean's List Award recipient</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="port-divider"></div>
-
-    <!-- PROJECTS -->
-    <section id="projects-section">
-      <div class="section-tag">// PROJECTS</div>
-      <h2 class="section-title">Featured Work</h2>
-      <p class="section-subtitle">Systems I've built — from real-time vision pipelines to agentic RAG architectures.</p>
-
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-name">Early Warning System — DBH Bank</div>
-          <div class="project-desc">Defaulter prediction system using ensemble ML models with time-series forecasting
-            and
-            an interactive Vue.js dashboard for bank analysts.</div>
-          <div class="project-tech">
-            <span class="tech-pill">XGBoost</span>
-            <span class="tech-pill">Prophet</span>
-            <span class="tech-pill">Vue.js</span>
-            <span class="tech-pill">FastAPI</span>
-          </div>
-          <div class="project-metric">Production system for DBH Bank</div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-name">Retinal Vessel Segmentation</div>
-          <div class="project-desc">Modified Medical Transformer (MedT) with hybrid U-Net architecture for few-shot
-            retinal vessel segmentation from fundus images.</div>
-          <div class="project-tech">
-            <span class="tech-pill">TensorFlow</span>
-            <span class="tech-pill">MedT</span>
-            <span class="tech-pill">U-Net</span>
-          </div>
-          <div class="project-metric">92.72% Dice Score</div>
-          <a href="https://huggingface.co/spaces/Suzera1n/Few_Shot" target="_blank" class="project-link">Live Demo</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-name">PassPorted</div>
-          <div class="project-desc">AI-powered passport photo generator using Diffusion Models and ControlNet for
-            studio-quality ID photos from casual selfies.</div>
-          <div class="project-tech">
-            <span class="tech-pill">Diffusion Models</span>
-            <span class="tech-pill">ControlNet</span>
-            <span class="tech-pill">Gradio</span>
-          </div>
-          <a href="https://huggingface.co/spaces/Suzera1n/PassPorted" target="_blank" class="project-link">Live Demo</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-name">Bengali Legal RAG System</div>
-          <div class="project-desc">Document intelligence pipeline for 50K+ Bengali legal documents using YOLOv8 layout
-            detection, ChromaDB vector store, and GPT-4 generation.</div>
-          <div class="project-tech">
-            <span class="tech-pill">YOLOv8</span>
-            <span class="tech-pill">ChromaDB</span>
-            <span class="tech-pill">GPT-4</span>
-            <span class="tech-pill">RAG</span>
-          </div>
-          <div class="project-metric">50K+ documents processed</div>
-          <a href="https://huggingface.co/spaces/Suzera1n/ScoBoba" target="_blank" class="project-link">Live Demo</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-name">Brain Tumor Detection</div>
-          <div class="project-desc">Custom YOLOv12 architecture for explainable brain tumor localization with Grad-CAM
-            visualization and clinical interpretability.</div>
-          <div class="project-tech">
-            <span class="tech-pill">YOLOv12</span>
-            <span class="tech-pill">Grad-CAM</span>
-            <span class="tech-pill">PyTorch</span>
-          </div>
-          <div class="project-metric">94.35% mAP@50</div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-name">Pediatric Nephroblastoma Staging</div>
-          <div class="project-desc">AI-driven staging system for pediatric kidney tumors using DeepLabV3 semantic
-            segmentation on histopathology images.</div>
-          <div class="project-tech">
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">DeepLabV3</span>
-            <span class="tech-pill">Histopathology</span>
-          </div>
-          <div class="project-metric">90.81 Dice Score</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="port-divider"></div>
-
-    <!-- PUBLICATIONS -->
-    <section id="publications-section">
-      <div class="section-tag">// PUBLICATIONS</div>
-      <h2 class="section-title">Research Papers</h2>
-      <p class="section-subtitle">Peer-reviewed journals and conference submissions.</p>
-
-      <div class="pub-list">
-        <div class="pub-item">
-          <div class="pub-status">PUBLISHED</div>
-          <div class="pub-title">Deep Learning-Based NLP in Human-Agent Interaction: Applications, Challenges, and a
-            PRISMA-Guided Future</div>
-          <div class="pub-venue">Elsevier Natural Language Processing Journal, 2024</div>
-          <a href="https://doi.org/10.1016/j.nlp.2024.100112" target="_blank" class="pub-doi">DOI:
-            10.1016/j.nlp.2024.100112</a>
-        </div>
-
-        <div class="pub-item">
-          <div class="pub-status">PUBLISHED</div>
-          <div class="pub-title">Blockchain-Based Data Security for Enterprise Resource Planning</div>
-          <div class="pub-venue">International Journal of Information Engineering and Electronic Business (IJIEEB), 2023
-          </div>
-          <a href="https://doi.org/10.5815/ijieeb.2023.06.02" target="_blank" class="pub-doi">DOI:
-            10.5815/ijieeb.2023.06.02</a>
-        </div>
-
-        <div class="pub-item">
-          <div class="pub-status">SUBMITTED</div>
-          <div class="pub-title">Hybrid MedT for Retinal Vessel Segmentation</div>
-          <div class="pub-venue">Under review</div>
-        </div>
-
-        <div class="pub-item">
-          <div class="pub-status">SUBMITTED</div>
-          <div class="pub-title">Explainable Brain Tumor Localization with YOLOv12</div>
-          <div class="pub-venue">Under review</div>
-        </div>
-
-        <div class="pub-item">
-          <div class="pub-status">ONGOING</div>
-          <div class="pub-title">AI-Driven Staging of Pediatric Nephroblastoma</div>
-          <div class="pub-venue">In progress</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="port-divider"></div>
-
-    <!-- SKILLS -->
-    <section id="skills-section">
-      <div class="section-tag">// SKILLS</div>
-      <h2 class="section-title">Tech Stack</h2>
-      <p class="section-subtitle">Tools and frameworks I work with daily.</p>
-
-      <div class="skills-container">
-        <div class="skill-category">
-          <h3>ML / DL</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">Keras</span>
-            <span class="skill-tag">Scikit-learn</span>
-            <span class="skill-tag">YOLO</span>
-            <span class="skill-tag">U-Net</span>
-            <span class="skill-tag">XGBoost</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3>LLM / AGENTS</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">CrewAI</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">n8n</span>
-            <span class="skill-tag">Rasa</span>
-            <span class="skill-tag">GPT-4</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3>LANGUAGES</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">PHP</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <h3>INFRA / WEB</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Vue.js</span>
-            <span class="skill-tag">Laravel</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="port-divider"></div>
-
-    <!-- EDUCATION -->
-    <section id="education-section">
-      <div class="section-tag">// EDUCATION</div>
-      <h2 class="section-title">Academic Background</h2>
-
-      <div class="edu-card">
-        <div class="edu-degree">B.Sc. in Computer Science & Engineering</div>
-        <div class="edu-school">American International University-Bangladesh (AIUB)</div>
-        <ul class="edu-details">
-          <li>CGPA 3.93 / 4.00 — Top 2% of graduating class</li>
-          <li>Magna Cum Laude honors</li>
-          <li>4x Dean's List Award recipient</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="port-divider"></div>
-
-    <!-- CONTACT -->
-    <section id="contact-section">
-      <div class="contact-section">
-        <div class="section-tag">// CONTACT</div>
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">Open to research collaborations, ML engineering roles, and interesting projects.</p>
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact-section" class="section">
+      <div class="section-inner contact reveal">
+        <p class="section-kicker">contact</p>
+        <h2 class="section-title">Write me a letter</h2>
+        <p class="section-lede">Open to research collaborations, especially on interpretability, and to interesting
+          problems.</p>
 
         <div class="contact-links">
-          <a href="https://mail.google.com/mail/?view=cm&to=nafizahmed273273@gmail.com" target="_blank"
-            class="contact-link">
-            <span class="link-icon">@</span> Email
-          </a>
-          <a href="https://github.com/Nafishsy" target="_blank" class="contact-link">
-            <span class="link-icon">{}</span> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/Nafishy" target="_blank" class="contact-link">
-            <span class="link-icon">in</span> LinkedIn
-          </a>
-          <a href="https://scholar.google.com/citations?user=oHLUQsUAAAAJ" target="_blank" class="contact-link">
-            <span class="link-icon">G</span> Scholar
-          </a>
-          <a href="tel:+8801767457527" class="contact-link">
-            <span class="link-icon">#</span> +88-01767457527
-          </a>
+          <a href="https://mail.google.com/mail/?view=cm&to=nafizahmed273273@gmail.com" target="_blank" class="btn btn-gold">Email</a>
+          <a href="https://github.com/Nafishsy" target="_blank" class="btn btn-ghost">GitHub</a>
+          <a href="https://www.linkedin.com/in/Nafishy" target="_blank" class="btn btn-ghost">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=oHLUQsUAAAAJ" target="_blank" class="btn btn-ghost">Scholar</a>
+          <a href="tel:+8801767457527" class="btn btn-ghost">+88-01767457527</a>
         </div>
-
-        <p class="footer-note">Built with pixels & passion</p>
       </div>
-    </section>
 
+      <footer class="footer">
+        <p>Painted in code under a starry night &middot; in homage to Vincent van Gogh (1853&ndash;1890)</p>
+      </footer>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="starry.js"></script>
+  <script src="voyage.js"></script>
   <script src="ui.js"></script>
 </body>
 

@@ -1,210 +1,169 @@
-// ============================================
-// UI: Music Player, Scroll Indicator, Controls Visibility,
-// Hero Animations, Nav Active State, Particles
-// ============================================
-
+/* ==========================================================
+   ui.js — nav, music, counters, demo tabs, scroll reveals
+   and the little procedural paintings in the gallery.
+   ========================================================== */
 (function () {
-  const audio = document.getElementById('lofi-audio');
-  const btn = document.getElementById('music-toggle');
-  const scene = document.querySelector('.lofi-scene');
-  const controls = document.getElementById('controls');
-  const gameSection = document.getElementById('game-section');
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- Hero particles ---
-  const particleContainer = document.getElementById('hero-particles');
-  if (particleContainer) {
-    for (let i = 0; i < 30; i++) {
-      const p = document.createElement('div');
-      p.className = 'hero-particle';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.animationDuration = (6 + Math.random() * 10) + 's';
-      p.style.animationDelay = (Math.random() * 8) + 's';
-      p.style.width = (1 + Math.random() * 2) + 'px';
-      p.style.height = p.style.width;
-      if (Math.random() > 0.7) {
-        p.style.background = 'rgba(255, 215, 0, 0.4)';
-      }
-      particleContainer.appendChild(p);
-    }
+  /* --- nav: solid background after scrolling, active link, mobile menu --- */
+  const nav = document.getElementById('site-nav');
+  const links = document.querySelectorAll('.nav-link');
+  const burger = document.getElementById('nav-burger');
+  const sections = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    let current = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top < window.innerHeight * 0.35) current = s;
+    links.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+    const hint = document.getElementById('hero-scroll');
+    if (hint) hint.style.opacity = window.scrollY > 80 ? '0' : '';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  links.forEach((a) => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* --- reveal on scroll --- */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('in'));
+  } else {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => ro.observe(el));
   }
 
-  // --- Pixel Tree Falling Leaves ---
-  const treeContainer = document.querySelector('.skill-tree');
-  if (treeContainer) {
-    // Vibrant Palette: ForestGreen, LimeGreen, Gold (autumn accent)
-    const leafColors = ['#228B22', '#32CD32', '#FFD700'];
-    for (let i = 0; i < 20; i++) {
-      const leaf = document.createElement('div');
-      leaf.className = 'leaf-fall';
-      leaf.style.left = Math.random() * 100 + '%';
-      leaf.style.animationDuration = (4 + Math.random() * 5) + 's';
-      leaf.style.animationDelay = (Math.random() * 5) + 's';
-      leaf.style.setProperty('--lc', leafColors[Math.floor(Math.random() * leafColors.length)]);
-      // Random lateral drift between -30px and 30px
-      leaf.style.setProperty('--ld', (Math.random() * 60 - 30) + 'px');
-      treeContainer.appendChild(leaf);
-    }
-  }
-
-  // --- Animated number counter ---
-  const statNums = document.querySelectorAll('.hero-stat-num[data-count]');
-  const animateCounter = (el) => {
+  /* --- hero counters --- */
+  const counters = document.querySelectorAll('[data-count]');
+  const countUp = (el) => {
     const target = parseFloat(el.dataset.count);
-    const isDecimal = el.dataset.decimal === 'true';
-    const duration = 1500;
-    const start = performance.now();
-
+    const dec = el.dataset.decimal === 'true';
+    if (reduceMotion) { el.textContent = dec ? target.toFixed(2) : target; return; }
+    const t0 = performance.now();
     const tick = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // easeOutCubic
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const current = target * ease;
-      el.textContent = isDecimal ? current.toFixed(2) : Math.round(current);
-      if (progress < 1) requestAnimationFrame(tick);
+      const p = Math.min((now - t0) / 1500, 1);
+      const v = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(2) : Math.round(v);
+      if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
+  const co = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  counters.forEach((el) => co.observe(el));
 
-  // Use IntersectionObserver to trigger counter when visible
-  if (statNums.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    statNums.forEach(el => observer.observe(el));
-  }
-
-  // --- Nav active state on scroll ---
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
-
-  if (navLinks.length && sections.length) {
-    const updateNav = () => {
-      let current = '';
-      sections.forEach(section => {
-        const top = section.offsetTop - 120;
-        if (window.scrollY >= top) {
-          current = section.id;
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    };
-    window.addEventListener('scroll', updateNav, { passive: true });
-    updateNav();
-  }
-
-  // --- Hide controls when scrolled past game section ---
-  if (gameSection) {
-    let visible = true;
-    window.addEventListener('scroll', () => {
-      const rect = gameSection.getBoundingClientRect();
-      const shouldShow = rect.bottom > 100;
-      if (shouldShow !== visible) {
-        visible = shouldShow;
-        if (controls) controls.style.display = shouldShow ? '' : 'none';
-      }
-    }, { passive: true });
-  }
-
-  // --- Demo tabs ---
+  /* --- demo tabs --- */
   const demoUrls = {
     'few-shot': 'https://suzera1n-few-shot.hf.space',
     'passported': 'https://suzera1n-passported.hf.space',
-    'scoboba': 'https://suzera1n-scoboba.hf.space'
+    'scoboba': 'https://suzera1n-scoboba.hf.space',
   };
-  const demoFrame = document.getElementById('demo-frame');
-  const demoTabs = document.querySelectorAll('.demo-tab');
-  if (demoFrame && demoTabs.length) {
-    demoFrame.addEventListener('load', () => demoFrame.classList.add('loaded'));
-    demoTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        demoTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        demoFrame.classList.remove('loaded');
-        demoFrame.src = demoUrls[tab.dataset.demo];
-      });
-    });
+  const frame = document.getElementById('demo-frame');
+  const tabs = document.querySelectorAll('.demo-tab');
+  if (frame) {
+    frame.addEventListener('load', () => frame.classList.add('loaded'));
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      frame.classList.remove('loaded');
+      frame.src = demoUrls[tab.dataset.demo];
+    }));
   }
 
-  // --- Hide scroll indicator after scrolling ---
-  const scrollIndicator = document.getElementById('hero-scroll-indicator');
-  if (scrollIndicator) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 100) {
-        scrollIndicator.style.opacity = '0';
-        scrollIndicator.style.transition = 'opacity 0.5s';
-      } else {
-        scrollIndicator.style.opacity = '';
-        scrollIndicator.style.transition = '';
+  /* --- gallery: a small swirling painting per project --- */
+  const PALETTES = {
+    cafe: { bg: '#1f3f8f', c: ['#f2c641', '#e8902c', '#2d5fb3', '#f6e39a', '#14295e', '#3f6fc4'] },
+    irises: { bg: '#2e4f8f', c: ['#5b4fa3', '#3f6fc4', '#7d6cc0', '#2f7d5f', '#e2d36b', '#4d9a6a'] },
+    almond: { bg: '#5fa9b5', c: ['#8fcbd0', '#f4f1e4', '#e9d9df', '#3d7f8f', '#2f5f5a', '#bfe3e0'] },
+    wheatfield: { bg: '#c79a35', c: ['#e8c24f', '#a8781f', '#3b5fa8', '#f2dc8a', '#2a3f80', '#1a1a2a'] },
+    sunflowers: { bg: '#d9a52b', c: ['#f2c641', '#e89a2c', '#b8741d', '#f6dd7a', '#7a8a2e', '#5a3a1a'] },
+    bedroom: { bg: '#6a8fc4', c: ['#e6c254', '#d4763a', '#8fb0d9', '#3e6aa8', '#c94a2a', '#f1e2a8'] },
+  };
+  function paintThumb(cv) {
+    const pal = PALETTES[cv.dataset.palette] || PALETTES.cafe;
+    const w = cv.clientWidth || 400, h = cv.clientHeight || 260;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = pal.bg;
+    c.fillRect(0, 0, w, h);
+    const swirls = [
+      { x: Math.random() * w, y: Math.random() * h * 0.6, s: Math.random() < 0.5 ? 1 : -1 },
+      { x: Math.random() * w, y: h * (0.4 + Math.random() * 0.5), s: Math.random() < 0.5 ? 1 : -1 },
+    ];
+    const R = Math.min(w, h) * 0.45;
+    c.lineCap = 'round';
+    const n = Math.round((w * h) / 70);
+    for (let i = 0; i < n; i++) {
+      let x = Math.random() * w, y = Math.random() * h;
+      c.strokeStyle = pal.c[(Math.random() * pal.c.length) | 0];
+      c.globalAlpha = 0.85;
+      c.lineWidth = 1.5 + Math.random() * 2.8;
+      c.beginPath();
+      c.moveTo(x, y);
+      for (let k = 0; k < 5; k++) {
+        let vx = 1, vy = 0.3 * Math.sin(x / 40 + y / 60);
+        for (const s of swirls) {
+          const dx = x - s.x, dy = y - s.y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) + 0.01;
+          const f = Math.exp(-d2 / (R * R)) * 2.4 * s.s;
+          vx += (-dy / d) * f; vy += (dx / d) * f;
+        }
+        const m = Math.hypot(vx, vy) + 0.01;
+        x += (vx / m) * 3; y += (vy / m) * 3;
+        c.lineTo(x, y);
       }
-    }, { passive: true });
-  }
-
-  // --- Lofi music ---
-  if (!audio || !btn) return;
-  audio.volume = 0.3;
-
-  let noteInterval = null;
-  function setPlaying(on) {
-    btn.classList.toggle('playing', on);
-    if (scene) scene.classList.toggle('music-playing', on);
-    if (on && !noteInterval) {
-      noteInterval = setInterval(spawnNote, 800);
-    } else if (!on && noteInterval) {
-      clearInterval(noteInterval);
-      noteInterval = null;
+      c.stroke();
     }
+    c.globalAlpha = 1;
   }
-
-  const noteChars = ['\u266B','\u266A','\u2669','\u266C'];
-  function spawnNote() {
-    const note = document.createElement('span');
-    note.className = 'spawn-note';
-    note.textContent = noteChars[Math.floor(Math.random() * noteChars.length)];
-    const dx = (Math.random() - 0.5) * 40;
-    const dy = 30 + Math.random() * 50;
-    const rot = (Math.random() - 0.5) * 60;
-    const size = 10 + Math.random() * 8;
-    const dur = 2 + Math.random() * 1;
-    const startX = Math.random() * 100;
-    note.style.cssText = `--ndx:${dx}px;--ndy:${dy}px;--nr:${rot}deg;font-size:${size}px;left:${startX}%;top:100%;animation-duration:${dur}s;`;
-    btn.appendChild(note);
-    setTimeout(() => note.remove(), dur * 1000);
-  }
-
-  function play() {
-    audio.play().then(() => setPlaying(true)).catch(() => { });
-  }
-
-  // Auto-start: try immediately, fall back to first user interaction
-  audio.play().then(() => setPlaying(true)).catch(() => {
-    const startOnce = () => {
-      play();
-      document.removeEventListener('click', startOnce);
-      document.removeEventListener('keydown', startOnce);
-    };
-    document.addEventListener('click', startOnce);
-    document.addEventListener('keydown', startOnce);
+  const thumbs = document.querySelectorAll('.painting-art');
+  const paintAll = () => thumbs.forEach(paintThumb);
+  paintAll();
+  let rt = 0;
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(paintAll, 200);
   });
 
-  // Toggle button
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (audio.paused) {
-      play();
-    } else {
-      audio.pause();
-      setPlaying(false);
-    }
+  /* --- music (lofi), starts on the first interaction like before --- */
+  const audio = document.getElementById('lofi-audio');
+  const btn = document.getElementById('music-toggle');
+  if (!audio || !btn) return;
+  audio.volume = 0.3;
+  const setPlaying = (on) => btn.classList.toggle('playing', on);
+  const play = () => audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+
+  const startOnce = (e) => {
+    if (e.target.closest && e.target.closest('#music-toggle')) return;
+    document.removeEventListener('pointerdown', startOnce);
+    document.removeEventListener('keydown', startOnce);
+    if (audio.paused) play();
+  };
+  document.addEventListener('pointerdown', startOnce);
+  document.addEventListener('keydown', startOnce);
+
+  btn.addEventListener('click', () => {
+    document.removeEventListener('pointerdown', startOnce);
+    document.removeEventListener('keydown', startOnce);
+    if (audio.paused) play();
+    else { audio.pause(); setPlaying(false); }
   });
 })();
